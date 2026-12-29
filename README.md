@@ -1,47 +1,54 @@
 # AMS1 Auto Degree of Range Scaler
-車両ごとにステアリング回転角レンジを自動でスケーリングするmod  
-![GitHub release](https://shields.io)
-## 必須環境
-- automobilista1
-- 他modで`dinput8.dll`を配置しオーバーライドしていないこと
-## 導入
-### zipをダウンロードした場合
-解凍後に`artifacts\`内のファイル群をAMSフォルダに移動
-### ビルドした場合
-`.\target\artifacts\`内のファイル群をAMSフォルダに移動
+[![GitHub Release](https://img.shields.io/github/v/release/vino-volare/AMS1-Auto-Degree-of-Range-Scaler)](https://github.com/vino-volare/AMS1-Auto-Degree-of-Range-Scaler/releases)  
+A mod that automatically scales the steering rotation range for each vehicle.
 
-## 設定
+[日本語README](README.ja.md)
+
+## Requirements
+- Automobilista 1
+- No other mod must be placing or overriding `dinput8.dll`.
+
+## Installation
+### If you downloaded the ZIP
+Extract the archive, then move the files in `artifacts\` into your AMS folder.
+
+### If you built the project
+Move the files in `target\artifacts\` into your AMS folder.
+
+## Configuration
 ```ini
-; at dor_scaler.ini
+; in dor_scaler.ini
 
 [Wheel]
-Range=900 ; コントローラの回転角度レンジを指定
+Range=900 ; Set the controller's steering rotation range in degrees.
 ```
 
-## 注意
-- バンプストップはありません。フルロックより先もハンドルは回ります
-- オンラインやリーグでは使用許可を確認してください
-- 削除は `dinput8.dll` `dor_scaler.ini` `DorScaler.dll` を消してください
+## Notes
+- There is no bump stop. The steering wheel can continue to rotate past full lock.
+- Check whether this mod is permitted before using it online or in a league.
+- To uninstall, delete `dinput8.dll`, `dor_scaler.ini`, and `DorScaler.dll`.
 
-## ビルド
-### 必須環境
+## Building
+### Requirements
 - Windows
-- Visual Studio Community以上の C++ デスクトップ開発環境
-### 手順
-1. rF1プラグインSDKの `InternalsPlugin.hpp` と `RFPluginObjects.hpp` を`.\src`に置く
-2. このディレクトリをVisual Studio の`x86 Native Tools Command Prompt`で開き `build.bat` を実行
-### アーティファクト
-以下のファイル群が生成されます
+- Visual Studio Community edition or higher, with the Desktop development with C++ workload installed.
+
+### Steps
+1. Place `InternalsPlugin.hpp` and `RFPluginObjects.hpp` from the rF1 Plugin SDK in `.\src`.
+2. Open this directory in the Visual Studio `x86 Native Tools Command Prompt` and run `build.bat`.
+
+### Build Artifacts
+The following files and directories will be generated:
 ```text
 project/
-├── dev/                            # 開発用
+├── dev/                            # For development
 │   ├── dinput8.exp
 │   ├── dinput8.lib
 │   ├── DorScaler.exp
 │   └── DorScaler.lib
-├── output/                         # zip配布用
+├── output/                         # For ZIP distribution
 │   └── ams1_dor_scaler.zip
-├── target/                         # 中身
+├── target/                         # Package contents
 │   ├── artifacts
 │   │   ├── Plugins
 │   │   │   └── DorScaler.dll
