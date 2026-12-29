@@ -1,0 +1,7 @@
+target/
+output/
+dev/
+src/InternalsPlugin.hpp
+src/RFPluginObjects.hpp
+dinput8_proxy.obj
+DorPlugin.obj
