@@ -1,5 +1,4 @@
 LIBRARY dinput8
 EXPORTS
     DirectInput8Create
-    DorSetCar
     DorSetActive

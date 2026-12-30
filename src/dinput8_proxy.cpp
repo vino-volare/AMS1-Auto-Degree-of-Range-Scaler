@@ -680,32 +680,6 @@ extern "C" HRESULT WINAPI DirectInput8Create(HINSTANCE inst, DWORD ver, REFIID i
     return hr;
 }
 
-// Called by DorPlugin when the player vehicle information is updated.
-// Vehicle identity is retained only to trigger an immediate memory refresh;
-// no per-car DoR values are read from configuration.
-extern "C" void __cdecl DorSetCar(const char *cls, const char *name)
-{
-    bool carChanged = false;
-    {
-        std::lock_guard<std::mutex> lock(g_carMtx);
-        const std::string newClass = cls ? cls : "";
-        const std::string newName = name ? name : "";
-        carChanged = (newClass != g_carClass || newName != g_carName);
-        g_carClass = newClass;
-        g_carName = newName;
-    }
-
-    const std::string ini = Path("dor_scaler.ini");
-    int range = static_cast<int>(GetPrivateProfileIntA("Wheel", "Range", 900, ini.c_str()));
-    if (range <= 0 || range > 10000)
-        range = 900;
-    g_range.store(range);
-
-    // Force a read when vehicle identity changes; normal input polling also checks
-    // the memory value every 100 ms to catch the later session-load update.
-    RefreshScaleFromGameMemory(carChanged);
-}
-
 extern "C" void __cdecl DorSetActive(int on)
 {
     g_active.store(on != 0);

@@ -6,15 +6,11 @@
 
 class DorPlugin : public InternalsPluginV3
 {
-    using SetCar_t = void(__cdecl *)(const char *, const char *);
     using SetActive_t = void(__cdecl *)(int);
-    SetCar_t setCar = nullptr;
     SetActive_t setActive = nullptr;
 
     void Connect()
     {
-        if (setCar)
-            return;
         char p[MAX_PATH] = {};
         GetModuleFileNameA(nullptr, p, MAX_PATH); // AMS.exe
         std::string s(p);
@@ -22,7 +18,6 @@ class DorPlugin : public InternalsPluginV3
         HMODULE m = GetModuleHandleA(s.c_str()); // フルパスでプロキシ側を指定
         if (!m)
             return;
-        setCar = reinterpret_cast<SetCar_t>(GetProcAddress(m, "DorSetCar"));
         setActive = reinterpret_cast<SetActive_t>(GetProcAddress(m, "DorSetActive"));
     }
 
@@ -58,20 +53,6 @@ public:
             setActive(0);
     }
     bool WantsScoringUpdates() override { return true; }
-    void UpdateScoring(const ScoringInfoV2 &info) override
-    {
-        Connect();
-        for (long i = 0; i < info.mNumVehicles; ++i)
-        {
-            const VehicleScoringInfoV2 &v = info.mVehicle[i];
-            if (v.mIsPlayer)
-            {
-                if (setCar)
-                    setCar(v.mVehicleClass, v.mVehicleName);
-                break;
-            }
-        }
-    }
 };
 
 class DorPluginInfo : public PluginObjectInfo
