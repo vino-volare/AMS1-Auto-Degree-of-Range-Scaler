@@ -1,4 +1,4 @@
-// rF1プラグイン(x86)。自車のクラス/車名と走行状態をプロキシに渡す
+// rF1プラグイン(x86)。走行状態をプロキシに渡す
 #include <windows.h>
 #include <cstring>
 #include <string>

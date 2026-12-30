@@ -65,10 +65,7 @@ static HRESULT STDMETHODCALLTYPE HookEnumDevices(
     DWORD flags);
 
 static std::mutex g_mtx;
-static std::mutex g_carMtx;
 static std::map<void *, void *> g_orig; // vtable slot -> original function
-static std::string g_carClass;
-static std::string g_carName;
 
 // Cheat Engine observation: AMS.exe + 0x5D20B8, 4-byte integer.
 // This is a module-relative RVA, not a fixed absolute address.
@@ -664,6 +661,12 @@ extern "C" HRESULT WINAPI DirectInput8Create(HINSTANCE inst, DWORD ver, REFIID i
     }();
     if (!real)
         return E_FAIL;
+
+    const std::string ini = Path("dor_scaler.ini");
+    int range = static_cast<int>(GetPrivateProfileIntA("Wheel", "Range", 900, ini.c_str()));
+    if (range <= 0 || range > 10000)
+        range = 900;
+    g_range.store(range);
 
     HRESULT hr = real(inst, ver, iid, out, unk);
     if (SUCCEEDED(hr) && out && *out)
